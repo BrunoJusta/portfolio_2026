@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bruno Justa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Syne:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+:root {
+  --bg: #F7F4EF;
+  --bg2: #F0EDE7;
+  --dark: #111110;
+  --dark2: #1e1d1b;
+  --mid: #6b6860;
+  --muted: #a09d98;
+  --accent: #C1440E;
+  --accent2: rgba(193,68,14,0.08);
+  --border: rgba(17,17,16,0.1);
+  --border-dark: rgba(17,17,16,0.18);
+  --serif: 'Playfair Display', Georgia, serif;
+  --sans: 'Syne', sans-serif;
+  --mono: 'IBM Plex Mono', monospace;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--dark);
+  font-family: var(--sans);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* CURSOR */
+.cur { position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%); }
+#cur-dot { width:6px;height:6px;background:var(--accent);border-radius:50%;transition:width .2s,height .2s; }
+#cur-ring { width:40px;height:40px;border:1.5px solid rgba(193,68,14,0.35);border-radius:50%;transition:width .3s,height .3s,border-color .3s; }
+body:has(a:hover) #cur-dot,body:has(button:hover) #cur-dot { width:10px;height:10px; }
+body:has(a:hover) #cur-ring,body:has(button:hover) #cur-ring { width:56px;height:56px;border-color:rgba(193,68,14,0.7); }
+
+/* NAV */
+nav {
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:32px 56px;
+  transition:padding .4s, background .4s, border-color .4s;
+  border-bottom:1px solid transparent;
+}
+nav.scrolled {
+  padding:18px 56px;
+  background:rgba(247,244,239,0.92);
+  backdrop-filter:blur(16px);
+  border-bottom-color:var(--border);
+}
+.nav-logo {
+  font-family:var(--serif);
+  font-size:1.25rem;
+  font-weight:400;
+  color:var(--dark);
+  text-decoration:none;
+  letter-spacing:0.01em;
+}
+.nav-logo sup {
+  font-family:var(--mono);
+  font-size:0.5rem;
+  color:var(--accent);
+  letter-spacing:0.1em;
+  vertical-align:super;
+  text-transform:uppercase;
+  margin-left:4px;
+}
+.nav-links { display:flex;gap:36px;list-style:none;align-items:center; }
+.nav-links a {
+  font-family:var(--mono);
+  font-size:0.65rem;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  color:var(--mid);
+  text-decoration:none;
+  transition:color .25s;
+}
+.nav-links a:hover { color:var(--dark); }
+.nav-cta {
+  padding:9px 22px;
+  border:1.5px solid var(--dark);
+  font-family:var(--mono);
+  font-size:0.6rem;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:var(--dark);
+  text-decoration:none;
+  transition:background .25s,color .25s;
+}
+.nav-cta:hover { background:var(--dark);color:var(--bg); }
+
+/* HERO */
+#hero {
+  min-height:100vh;
+  padding:0 56px;
+  display:grid;
+  grid-template-rows:1fr auto;
+  position:relative;
+  overflow:hidden;
+}
+.hero-main {
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  padding-bottom:48px;
+  padding-top:140px;
+}
+.hero-tag {
+  font-family:var(--mono);
+  font-size:0.62rem;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--accent);
+  margin-bottom:28px;
+  display:flex;align-items:center;gap:14px;
+  opacity:0;animation:rise .7s .1s forwards;
+}
+.hero-tag::before { content:'';width:28px;height:1px;background:var(--accent); }
+
+.hero-headline {
+  font-family:var(--serif);
+  font-weight:900;
+  font-size:clamp(5rem, 13vw, 13rem);
+  line-height:0.88;
+  letter-spacing:-0.03em;
+  color:var(--dark);
+  margin-bottom:0;
+}
+.hero-headline .line {
+  display:block;overflow:hidden;
+  padding-bottom:0.08em;
+  margin-bottom:-0.08em;
+}
+.hero-headline .line span {
+  display:block;
+  opacity:0;
+  transform:translateY(100%);
+}
+.hero-headline .line:nth-child(1) span { animation:slide-up .8s .2s cubic-bezier(.16,1,.3,1) forwards; }
+.hero-headline .line:nth-child(2) span { animation:slide-up .8s .35s cubic-bezier(.16,1,.3,1) forwards; }
+.hero-headline .line:nth-child(3) span { animation:slide-up .8s .5s cubic-bezier(.16,1,.3,1) forwards; }
+.hero-headline em { font-style:italic;color:var(--accent); }
+
+.hero-bottom {
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:0;
+  border-top:1px solid var(--border-dark);
+  opacity:0;animation:rise .8s .9s forwards;
+}
+.hero-bottom-cell {
+  padding:28px 0;
+  border-right:1px solid var(--border-dark);
+  padding-right:40px;
+}
+.hero-bottom-cell:last-child { border-right:none; padding-right:0; padding-left:40px; }
+.hero-bottom-cell:nth-child(2) { padding-left:40px; }
+.hbc-label {
+  font-family:var(--mono);
+  font-size:0.58rem;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:8px;
+  display:block;
+}
+.hbc-value {
+  font-family:var(--serif);
+  font-size:1.1rem;
+  font-weight:400;
+  color:var(--dark);
+  line-height:1.4;
+}
+.hbc-value strong { font-weight:700; }
+.hbc-ctas { display:flex;gap:16px;align-items:center;flex-wrap:wrap; }
+.btn-fill {
+  padding:12px 28px;
+  background:var(--dark);
+  color:var(--bg);
+  font-family:var(--mono);
+  font-size:0.62rem;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  text-decoration:none;
+  cursor:none;
+  transition:background .25s;
+  display:inline-block;
+}
+.btn-fill:hover { background:var(--accent); }
+.btn-line {
+  font-family:var(--mono);
+  font-size:0.62rem;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:var(--mid);
+  text-decoration:none;
+  transition:color .25s;
+}
+.btn-line:hover { color:var(--dark); }
+
+/* BIG LETTER DECORATION */
+.hero-num {
+  position:absolute;
+  right:56px;
+  top:50%;
+  transform:translateY(-50%);
+  font-family:var(--serif);
+  font-size:clamp(12rem,22vw,22rem);
+  font-weight:900;
+  color:transparent;
+  -webkit-text-stroke:1px rgba(17,17,16,0.06);
+  line-height:1;
+  pointer-events:none;
+  user-select:none;
+  opacity:0;animation:rise 1s .6s forwards;
+}
+
+@keyframes rise { from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)} }
+@keyframes slide-up { from{opacity:0;transform:translateY(100%)}to{opacity:1;transform:translateY(0)} }
+
+/* TICKER */
+.ticker-wrap {
+  overflow:hidden;
+  background:var(--dark);
+  padding:14px 0;
+}
+.ticker-track {
+  display:flex;gap:0;
+  animation:ticker 30s linear infinite;
+  white-space:nowrap;
+}
+.ticker-item {
+  font-family:var(--mono);
+  font-size:0.62rem;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:rgba(247,244,239,0.4);
+  padding:0 40px;
+  flex-shrink:0;
+  display:flex;align-items:center;gap:40px;
+}
+.ticker-item .dot { width:4px;height:4px;background:var(--accent);border-radius:50%;flex-shrink:0; }
+@keyframes ticker { from{transform:translateX(0)}to{transform:translateX(-50%)} }
+
+/* ABOUT */
+#about {
+  padding:120px 56px;
+  display:grid;
+  grid-template-columns:240px 1fr;
+  gap:80px;
+}
+.about-sidebar { padding-top:8px; }
+.sidebar-label {
+  font-family:var(--mono);
+  font-size:0.6rem;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--accent);
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:0;
+}
+.sidebar-label::before { content:'01'; font-size:0.55rem;color:var(--muted); }
+
+.about-body {}
+.about-big {
+  font-family:var(--serif);
+  font-size:clamp(1.6rem,2.8vw,2.4rem);
+  font-weight:400;
+  line-height:1.3;
+  color:var(--dark);
+  margin-bottom:48px;
+  letter-spacing:-0.01em;
+}
+.about-big em { font-style:italic;color:var(--accent); }
+.about-big strong { font-weight:700; }
+
+.about-cols {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:48px;
+  padding-top:48px;
+  border-top:1px solid var(--border);
+}
+.about-col p {
+  font-size:0.92rem;
+  line-height:1.85;
+  color:var(--mid);
+  margin-bottom:16px;
+}
+.about-col p:last-child { margin-bottom:0; }
+
+.stat-row {
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:0;
+  border:1px solid var(--border-dark);
+  margin-top:56px;
+}
+.stat-cell {
+  padding:32px 28px;
+  border-right:1px solid var(--border-dark);
+  transition:background .25s;
+}
+.stat-cell:last-child { border-right:none; }
+.stat-cell:hover { background:var(--bg2); }
+.stat-bar-wrap {
+  width:100%;height:2px;background:var(--border-dark);
+  margin-bottom:20px;overflow:hidden;
+}
+.stat-bar {
+  height:100%;width:0;background:var(--accent);
+  transition:width 1.4s cubic-bezier(.16,1,.3,1);
+}
+.stat-bar.animate { width:var(--pct); }
+.stat-num {
+  font-family:var(--serif);
+  font-size:3.2rem;
+  font-weight:700;
+  color:var(--dark);
+  line-height:1;
+  display:block;
+  margin-bottom:6px;
+}
+.stat-num span { color:var(--accent);font-size:2rem;vertical-align:super; }
+.stat-label {
+  font-family:var(--mono);
+  font-size:0.58rem;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+
+/* WORK */
+#work {
+  padding:80px 56px 120px;
+  background:var(--bg);
+}
+.work-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  margin-bottom:64px;
+  padding-bottom:32px;
+  border-bottom:1px solid var(--border-dark);
+}
+.work-title {
+  font-family:var(--serif);
+  font-size:clamp(2rem,4vw,3.2rem);
+  font-weight:700;
+  letter-spacing:-0.02em;
+  line-height:1.1;
+}
+.work-title em { font-style:italic;color:var(--accent); }
+.work-count {
+  font-family:var(--mono);
+  font-size:0.6rem;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.section-num {
+  font-family:var(--mono);
+  font-size:0.6rem;
+  letter-spacing:0.18em;
+  color:var(--accent);
+  margin-bottom:16px;
+  display:block;
+}
+
+/* FEATURED PROJECT */
+.featured-project {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:2px;
+  background:var(--border);
+  margin-bottom:4px;
+}
+.feat-visual {
+  aspect-ratio:4/3;
+  background:var(--dark2);
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.feat-placeholder-text {
+  font-family:var(--serif);
+  font-size:8rem;font-weight:900;
+  color:rgba(255,255,255,0.04);
+  line-height:1;
+  user-select:none;
+}
+.feat-overlay {
+  position:absolute;inset:0;
+  background:linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 60%);
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:32px;
+}
+.feat-label {
+  font-family:var(--mono);font-size:0.58rem;
+  letter-spacing:0.15em;text-transform:uppercase;
+  color:rgba(247,244,239,0.5);margin-bottom:8px;
+}
+.feat-name {
+  font-family:var(--serif);font-size:1.8rem;font-weight:700;
+  color:#F7F4EF;line-height:1.1;
+}
+.feat-name em { font-style:italic;color:var(--accent); }
+.feat-info {
+  background:var(--bg);
+  padding:48px 40px;
+  display:flex;flex-direction:column;justify-content:center;
+  gap:24px;
+}
+.feat-title {
+  font-family:var(--serif);font-size:1.6rem;font-weight:400;
+  line-height:1.3;color:var(--dark);
+}
+.feat-title em { font-style:italic;color:var(--accent); }
+.feat-desc { font-size:0.88rem;line-height:1.8;color:var(--mid); }
+.feat-stats { display:flex;gap:32px; }
+.feat-stat-num {
+  font-family:var(--serif);font-size:2rem;font-weight:700;
+  color:var(--dark);display:block;line-height:1;
+}
+.feat-stat-num em { font-style:italic;color:var(--accent);font-size:1.4rem; }
+.feat-stat-label {
+  font-family:var(--mono);font-size:0.55rem;letter-spacing:0.12em;
+  text-transform:uppercase;color:var(--muted);margin-top:4px;display:block;
+}
+.feat-link {
+  font-family:var(--mono);font-size:0.62rem;letter-spacing:0.12em;
+  text-transform:uppercase;color:var(--dark);text-decoration:none;
+  display:flex;align-items:center;gap:10px;width:fit-content;
+  border-bottom:1px solid var(--border-dark);padding-bottom:4px;
+  transition:color .25s,border-color .25s;
+}
+.feat-link:hover { color:var(--accent);border-bottom-color:var(--accent); }
+
+/* PROJECT LIST */
+.project-list { display:flex;flex-direction:column;gap:0; }
+.project-row {
+  display:grid;
+  grid-template-columns:80px 1fr 200px 180px;
+  gap:0;
+  align-items:center;
+  padding:28px 0;
+  border-bottom:1px solid var(--border);
+  cursor:none;
+  position:relative;
+  transition:background .2s;
+  text-decoration:none;
+  color:inherit;
+}
+.project-row::before {
+  content:'';position:absolute;left:-56px;right:-56px;top:0;bottom:0;
+  background:var(--bg2);
+  opacity:0;transition:opacity .25s;
+  pointer-events:none;
+}
+.project-row:hover::before { opacity:1; }
+.project-row > * { position:relative; }
+.proj-num {
+  font-family:var(--mono);
+  font-size:0.65rem;
+  color:var(--muted);
+  letter-spacing:0.1em;
+}
+.proj-name {
+  font-family:var(--serif);
+  font-size:1.5rem;
+  font-weight:400;
+  color:var(--dark);
+  letter-spacing:-0.01em;
+  display:flex;align-items:center;gap:16px;
+  transition:color .25s;
+}
+.project-row:hover .proj-name { color:var(--accent); }
+.proj-name em { font-style:italic;font-size:1rem;color:var(--muted);font-family:var(--serif); }
+.proj-tag {
+  font-family:var(--mono);
+  font-size:0.58rem;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:var(--muted);
+  text-align:right;
+}
+.proj-metric {
+  text-align:right;
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:0.95rem;
+  color:var(--accent);
+}
+.proj-arrow {
+  position:absolute;right:0;top:50%;transform:translateY(-50%);
+  font-family:var(--mono);font-size:0.7rem;
+  color:var(--accent);opacity:0;
+  transition:opacity .25s,right .25s;
+}
+.project-row:hover .proj-arrow { opacity:1;right:-8px; }
+
+/* EXPERIENCE */
+#experience {
+  padding:120px 56px;
+  background:var(--dark);
+  color:var(--bg);
+}
+.exp-top {
+  display:grid;
+  grid-template-columns:240px 1fr;
+  gap:80px;
+  margin-bottom:80px;
+}
+.exp-sidebar-label {
+  font-family:var(--mono);font-size:0.6rem;
+  letter-spacing:0.2em;text-transform:uppercase;
+  color:rgba(247,244,239,0.3);
+  display:flex;align-items:center;gap:10px;
+  padding-top:12px;
+}
+.exp-sidebar-label::before { content:'03';font-size:0.55rem;color:var(--accent); }
+.exp-big {
+  font-family:var(--serif);
+  font-size:clamp(2.2rem,4vw,3.5rem);
+  font-weight:700;
+  letter-spacing:-0.02em;
+  line-height:1.1;
+  color:var(--bg);
+}
+.exp-big em { font-style:italic;color:var(--accent); }
+
+.exp-list { display:flex;flex-direction:column; }
+.exp-item {
+  display:grid;
+  grid-template-columns:240px 1fr 200px;
+  gap:0;align-items:start;
+  padding:36px 0;
+  border-top:1px solid rgba(247,244,239,0.08);
+}
+.exp-item:last-child { border-bottom:1px solid rgba(247,244,239,0.08); }
+.exp-period {
+  font-family:var(--mono);font-size:0.62rem;
+  letter-spacing:0.1em;color:rgba(247,244,239,0.3);
+  padding-top:6px;
+}
+.exp-role {
+  font-family:var(--serif);font-size:1.4rem;font-weight:400;
+  color:var(--bg);margin-bottom:4px;letter-spacing:-0.01em;
+  transition:color .25s;
+}
+.exp-item:hover .exp-role { color:var(--accent); }
+.exp-co {
+  font-family:var(--mono);font-size:0.62rem;letter-spacing:0.1em;
+  text-transform:uppercase;color:rgba(247,244,239,0.3);margin-bottom:16px;
+}
+.exp-bullets-dark { list-style:none; }
+.exp-bullets-dark li {
+  font-size:0.82rem;line-height:1.7;
+  color:rgba(247,244,239,0.45);
+  padding:6px 0;
+  border-bottom:1px solid rgba(247,244,239,0.05);
+  display:flex;gap:12px;
+}
+.exp-bullets-dark li::before {
+  content:'—';font-family:var(--mono);
+  font-size:0.6rem;color:var(--accent);
+  opacity:0.6;flex-shrink:0;padding-top:3px;
+}
+.exp-metric-pill {
+  display:inline-block;
+  background:rgba(193,68,14,0.15);
+  border:1px solid rgba(193,68,14,0.25);
+  color:var(--accent);
+  padding:1px 8px;
+  font-family:var(--mono);font-size:0.6rem;
+  margin-left:4px;vertical-align:middle;
+}
+.exp-right { text-align:right;padding-top:6px; }
+.exp-type {
+  display:inline-block;
+  border:1px solid rgba(247,244,239,0.12);
+  padding:5px 14px;
+  font-family:var(--mono);font-size:0.55rem;
+  letter-spacing:0.1em;text-transform:uppercase;
+  color:rgba(247,244,239,0.3);
+}
+
+/* EDUCATION */
+.edu-section {
+  margin-top:80px;
+  padding-top:64px;
+  border-top:1px solid rgba(247,244,239,0.08);
+}
+.edu-label {
+  font-family:var(--mono);font-size:0.6rem;
+  letter-spacing:0.18em;text-transform:uppercase;
+  color:rgba(247,244,239,0.25);
+  margin-bottom:40px;
+  display:flex;align-items:center;gap:12px;
+}
+.edu-label::before { content:'04';color:var(--accent); }
+.edu-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:2px; }
+.edu-card {
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(247,244,239,0.07);
+  padding:32px 28px;
+  transition:background .25s,border-color .25s;
+}
+.edu-card:hover { background:rgba(255,255,255,0.06);border-color:rgba(247,244,239,0.12); }
+.edu-y { font-family:var(--mono);font-size:0.58rem;letter-spacing:0.15em;color:var(--accent);margin-bottom:16px;display:block; }
+.edu-deg { font-family:var(--serif);font-size:1rem;font-weight:400;color:var(--bg);line-height:1.4;margin-bottom:8px; }
+.edu-school { font-size:0.75rem;color:rgba(247,244,239,0.3);line-height:1.5; }
+
+/* SKILLS */
+#skills {
+  padding:100px 56px;
+  background:var(--bg2);
+}
+.skills-inner {
+  display:grid;
+  grid-template-columns:240px 1fr;
+  gap:80px;
+}
+.skills-sidebar-label {
+  font-family:var(--mono);font-size:0.6rem;
+  letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--accent);
+  display:flex;align-items:center;gap:10px;
+  padding-top:8px;
+}
+.skills-sidebar-label::before { content:'05';font-size:0.55rem;color:var(--muted); }
+.skills-group { margin-bottom:48px; }
+.skills-group:last-child { margin-bottom:0; }
+.skills-group-name {
+  font-family:var(--mono);font-size:0.58rem;
+  letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:20px;
+  padding-bottom:12px;border-bottom:1px solid var(--border);
+}
+.skills-tags { display:flex;flex-wrap:wrap;gap:8px; }
+.stag {
+  padding:9px 18px;
+  border:1px solid var(--border-dark);
+  font-family:var(--mono);font-size:0.62rem;
+  letter-spacing:0.06em;color:var(--mid);
+  transition:border-color .25s,color .25s,background .25s;cursor:none;
+}
+.stag:hover,.stag.hi { border-color:var(--accent);color:var(--accent);background:var(--accent2); }
+
+/* CONTACT */
+#contact {
+  padding:120px 56px;
+  background:var(--bg);
+  position:relative;overflow:hidden;
+}
+.contact-bg-text {
+  position:absolute;right:-40px;bottom:-60px;
+  font-family:var(--serif);font-size:clamp(8rem,18vw,18rem);
+  font-weight:900;color:transparent;
+  -webkit-text-stroke:1px rgba(17,17,16,0.05);
+  line-height:1;pointer-events:none;user-select:none;white-space:nowrap;
+}
+.contact-inner {
+  position:relative;display:grid;
+  grid-template-columns:1fr 400px;
+  gap:80px;align-items:start;
+}
+.contact-intro {
+  font-family:var(--mono);font-size:0.6rem;
+  letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:24px;
+  display:flex;align-items:center;gap:12px;
+}
+.contact-intro::before { content:'06';color:var(--muted); }
+.contact-big {
+  font-family:var(--serif);font-size:clamp(2.5rem,5vw,5rem);
+  font-weight:700;line-height:1.05;letter-spacing:-0.03em;
+  color:var(--dark);margin-bottom:32px;
+}
+.contact-big em { font-style:italic;color:var(--accent); }
+.contact-email-link {
+  font-family:var(--serif);font-size:clamp(1.2rem,2.5vw,1.8rem);
+  font-weight:400;font-style:italic;color:var(--dark);
+  text-decoration:none;display:block;margin-bottom:8px;
+  transition:color .25s;border-bottom:1px solid var(--border-dark);
+  padding-bottom:16px;width:fit-content;
+}
+.contact-email-link:hover { color:var(--accent); }
+.contact-phone {
+  font-family:var(--mono);font-size:0.7rem;
+  color:var(--muted);letter-spacing:0.1em;display:block;margin-top:12px;
+}
+.contact-links { display:flex;flex-direction:column;gap:0; }
+.clink {
+  display:flex;justify-content:space-between;align-items:center;
+  padding:22px 0;border-bottom:1px solid var(--border);
+  text-decoration:none;cursor:none;transition:border-color .25s;
+}
+.clink:first-child { border-top:1px solid var(--border); }
+.clink:hover { border-bottom-color:var(--accent); }
+.clink-name {
+  font-family:var(--serif);font-size:1.3rem;font-weight:400;
+  color:var(--mid);transition:color .25s;letter-spacing:-0.01em;
+}
+.clink:hover .clink-name { color:var(--dark); }
+.clink-handle {
+  font-family:var(--mono);font-size:0.6rem;color:var(--muted);
+  letter-spacing:0.08em;display:flex;align-items:center;gap:10px;transition:color .25s;
+}
+.clink:hover .clink-handle { color:var(--accent); }
+
+/* ACCORDION */
+.project-accordion { display:flex;flex-direction:column; }
+.pacc-item { border-bottom:1px solid var(--border-dark); }
+.pacc-item:first-child { border-top:1px solid var(--border-dark); }
+.pacc-header {
+  display:grid;
+  grid-template-columns:80px 1fr 200px 180px 40px;
+  align-items:center;
+  padding:24px 0;
+  cursor:none;
+  position:relative;
+  transition:background .2s;
+}
+.pacc-header::before {
+  content:'';position:absolute;left:-56px;right:-56px;top:0;bottom:0;
+  background:var(--bg2);opacity:0;transition:opacity .2s;pointer-events:none;
+}
+.pacc-item:hover .pacc-header::before,
+.pacc-item.active .pacc-header::before { opacity:1; }
+.pacc-header > * { position:relative; }
+.pacc-num { font-family:var(--mono);font-size:0.65rem;color:var(--muted);letter-spacing:0.1em; }
+.pacc-name {
+  font-family:var(--serif);font-size:1.45rem;font-weight:400;
+  color:var(--dark);letter-spacing:-0.01em;transition:color .25s;
+}
+.pacc-item.active .pacc-name,
+.pacc-item:hover .pacc-name { color:var(--accent); }
+.pacc-name em { font-style:italic;font-size:1rem;color:var(--muted); }
+.pacc-tag { font-family:var(--mono);font-size:0.58rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);text-align:right; }
+.pacc-metric { font-family:var(--serif);font-style:italic;font-size:0.95rem;color:var(--accent);text-align:right; }
+.pacc-toggle {
+  font-family:var(--mono);font-size:1.2rem;color:var(--muted);text-align:right;
+  transition:transform .35s, color .25s;line-height:1;
+}
+.pacc-item.active .pacc-toggle { transform:rotate(45deg);color:var(--accent); }
+
+.pacc-body {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:2px;
+  background:var(--border);
+  max-height:0;overflow:hidden;
+  transition:max-height .6s cubic-bezier(.16,1,.3,1);
+}
+.pacc-item.active .pacc-body { max-height:600px; }
+.pacc-visual {
+  background:var(--dark2);
+  aspect-ratio:16/9;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.pacc-placeholder {
+  width:100%;height:100%;
+  background:linear-gradient(135deg,#1a1a1a,#242320);
+  display:flex;align-items:center;justify-content:center;
+}
+.pacc-placeholder span {
+  font-family:var(--serif);font-size:6rem;font-weight:900;
+  color:rgba(255,255,255,0.04);line-height:1;user-select:none;
+}
+.pacc-info {
+  background:var(--bg);
+  padding:40px 36px;
+  display:flex;flex-direction:column;justify-content:center;gap:20px;
+}
+.pacc-title {
+  font-family:var(--serif);font-size:1.35rem;font-weight:400;
+  line-height:1.35;color:var(--dark);
+}
+.pacc-title em { font-style:italic;color:var(--accent); }
+.pacc-desc { font-size:0.85rem;line-height:1.75;color:var(--mid); }
+.pacc-stats { display:flex;gap:28px; }
+.pacc-stat-num {
+  font-family:var(--serif);font-size:1.8rem;font-weight:700;
+  color:var(--dark);display:block;line-height:1;
+}
+.pacc-stat-num em { font-style:italic;color:var(--accent);font-size:1.2rem; }
+.pacc-stat-label {
+  font-family:var(--mono);font-size:0.55rem;letter-spacing:0.12em;
+  text-transform:uppercase;color:var(--muted);margin-top:4px;display:block;
+}
+
+/* FOOTER */
+footer {
+  padding:28px 56px;border-top:1px solid var(--border-dark);
+  display:flex;justify-content:space-between;align-items:center;background:var(--bg);
+}
+footer p { font-family:var(--mono);font-size:0.58rem;letter-spacing:0.1em;color:var(--muted);text-transform:uppercase; }
+
+/* REVEAL */
+.rv { opacity:0;transform:translateY(36px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1); }
+.rv.on { opacity:1;transform:none; }
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}.rv.d4{transition-delay:.4s}
+
+@media(max-width:900px){
+  nav{padding:20px 24px;}nav.scrolled{padding:14px 24px;}.nav-links{display:none;}
+  #hero,#about,#experience,#work,#skills,#contact{padding:80px 24px;}
+  .hero-num{display:none;}
+  #about,#experience .exp-top,.skills-inner,.contact-inner{grid-template-columns:1fr;gap:40px;}
+  .about-cols{grid-template-columns:1fr;gap:32px;}
+  .stat-row,.edu-grid{grid-template-columns:1fr;}
+  .stat-cell{border-right:none;border-bottom:1px solid var(--border);}
+  .exp-item{grid-template-columns:1fr;gap:8px;}.exp-right{display:none;}
+  .project-row{grid-template-columns:40px 1fr;}.proj-tag,.proj-metric{display:none;}
+  .featured-project{grid-template-columns:1fr;}
+  .work-header{flex-direction:column;align-items:flex-start;gap:12px;}
+  footer{flex-direction:column;gap:8px;text-align:center;}
+  .contact-bg-text{display:none;}
+  .hero-bottom{grid-template-columns:1fr;}
+  .hero-bottom-cell{border-right:none;border-bottom:1px solid var(--border-dark);padding-left:0;padding-right:0;}
+  .edu-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<div class="cur" id="cur-dot"></div>
+<div class="cur" id="cur-ring"></div>
+
+<nav id="nav">
+  <a href="#" class="nav-logo">Bruno Justa<sup>Portfolio</sup></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-num">BJ</div>
+  <div class="hero-main">
+    <p class="hero-tag">Digital Experience &amp; Product Design — Porto 2026</p>
+    <h1 class="hero-headline">
+      <span class="line"><span>Designing</span></span>
+      <span class="line"><span><em>experiences</em></span></span>
+      <span class="line"><span>that work.</span></span>
+    </h1>
+  </div>
+  <div class="hero-bottom">
+    <div class="hero-bottom-cell">
+      <span class="hbc-label">Currently at</span>
+      <span class="hbc-value"><strong>Sogrape Vinhos S.A.</strong><br>Digital Experience Specialist</span>
+    </div>
+    <div class="hero-bottom-cell">
+      <span class="hbc-label">Based in</span>
+      <span class="hbc-value">Porto, Portugal<br>Open to remote</span>
+    </div>
+    <div class="hero-bottom-cell">
+      <span class="hbc-label">Ready to</span>
+      <div class="hbc-ctas">
+        <a href="#work" class="btn-fill">View Work</a>
+        <a href="#contact" class="btn-line">Get in touch →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <span class="ticker-item"><span class="dot"></span>Product Design</span>
+    <span class="ticker-item"><span class="dot"></span>UX Research</span>
+    <span class="ticker-item"><span class="dot"></span>Project Management</span>
+    <span class="ticker-item"><span class="dot"></span>Interaction Design</span>
+    <span class="ticker-item"><span class="dot"></span>Agile Methodologies</span>
+    <span class="ticker-item"><span class="dot"></span>Prototyping</span>
+    <span class="ticker-item"><span class="dot"></span>Design Thinking</span>
+    <span class="ticker-item"><span class="dot"></span>Stakeholder Management</span>
+    <span class="ticker-item"><span class="dot"></span>Product Design</span>
+    <span class="ticker-item"><span class="dot"></span>UX Research</span>
+    <span class="ticker-item"><span class="dot"></span>Project Management</span>
+    <span class="ticker-item"><span class="dot"></span>Interaction Design</span>
+    <span class="ticker-item"><span class="dot"></span>Agile Methodologies</span>
+    <span class="ticker-item"><span class="dot"></span>Prototyping</span>
+    <span class="ticker-item"><span class="dot"></span>Design Thinking</span>
+    <span class="ticker-item"><span class="dot"></span>Stakeholder Management</span>
+  </div>
+</div>
+
+<section id="about">
+  <div class="about-sidebar rv">
+    <span class="sidebar-label">About</span>
+  </div>
+  <div class="about-body">
+    <div class="about-big rv">
+      UX/UI expert &amp; <em>experience-driven</em><br>problem solver<br><strong>based in Porto.</strong>
+    </div>
+    <div class="about-cols">
+      <div class="about-col rv d1">
+        <p>Currently crafting digital experiences at <strong>Sogrape Vinhos</strong>, leading cross-functional initiatives from AI agent rollouts to compliance platforms that measurably improve efficiency and user satisfaction.</p>
+        <p>My work lives at the intersection of product strategy, interaction design, and project management. I stay involved through the full lifecycle, from mapping user journeys to shipping interfaces.</p>
+      </div>
+      <div class="about-col rv d2">
+        <p>I care deeply about understanding how people actually use things, and I build products that respect that understanding. Collaborating with developers, stakeholders, and end users is where I'm at my best.</p>
+        <p>5+ years of experience across in-house product teams and design agencies, in industries ranging from wine and FMCG to fashion and retail.</p>
+      </div>
+    </div>
+    <div class="stat-row rv d2">
+      <div class="stat-cell">
+        <div class="stat-bar-wrap">
+          <div class="stat-bar" style="--pct:83%"></div>
+        </div>
+        <span class="stat-num" data-target="5">0<span>+</span></span>
+        <span class="stat-label">Years of experience</span>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-bar-wrap">
+          <div class="stat-bar" style="--pct:75%"></div>
+        </div>
+        <span class="stat-num" data-target="3">0<span></span></span>
+        <span class="stat-label">Industries worked in</span>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-bar-wrap">
+          <div class="stat-bar" style="--pct:90%"></div>
+        </div>
+        <span class="stat-num" data-target="20">0<span>+</span></span>
+        <span class="stat-label">Products shipped</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="work-header rv">
+    <div>
+      <span class="section-num">02 — Selected Work</span>
+      <div class="work-title">Projects that<br><em>made an impact.</em></div>
+    </div>
+    <span class="work-count">06 Projects</span>
+  </div>
+
+  <div class="project-accordion rv" id="project-accordion">
+
+    <div class="pacc-item active" data-index="0">
+      <div class="pacc-header">
+        <span class="pacc-num">01</span>
+        <span class="pacc-name">App Center <em>Sogrape Vinhos</em></span>
+        <span class="pacc-tag">UX Design / Product</span>
+        <span class="pacc-metric">-30% search time</span>
+        <span class="pacc-toggle">+</span>
+      </div>
+      <div class="pacc-body">
+        <div class="pacc-visual">
+          <div class="pacc-placeholder"><span>01</span></div>
+        </div>
+        <div class="pacc-info">
+          <div class="pacc-title">Centralizing access to <em>20+ internal apps</em> in one intuitive hub.</div>
+          <p class="pacc-desc">Designed end-to-end in Figma, validated with real users through interactive prototypes. Constant alignment with application owners across the organization ensured the solution was truly fit for purpose.</p>
+          <div class="pacc-stats">
+            <div class="pacc-stat"><span class="pacc-stat-num">30<em>%</em></span><span class="pacc-stat-label">Less time searching</span></div>
+            <div class="pacc-stat"><span class="pacc-stat-num">20<em>+</em></span><span class="pacc-stat-label">Apps consolidated</span></div>
+          </div>
+          <a href="https://www.behance.net/brunojusta98" target="_blank" class="feat-link">View on Behance →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pacc-item" data-index="1">
+      <div class="pacc-header">
+        <span class="pacc-num">02</span>
+        <span class="pacc-name">Harvest Compliance Platform <em>Sogrape</em></span>
+        <span class="pacc-tag">Product Management / UX</span>
+        <span class="pacc-metric">-60% validation time</span>
+        <span class="pacc-toggle">+</span>
+      </div>
+      <div class="pacc-body">
+        <div class="pacc-visual">
+          <div class="pacc-placeholder" style="background:linear-gradient(135deg,#1a1410,#251e14)"><span>02</span></div>
+        </div>
+        <div class="pacc-info">
+          <div class="pacc-title">End-to-end legal compliance for <em>subcontracted harvest workers.</em></div>
+          <p class="pacc-desc">Led as Project Manager from stakeholder alignment through design, prototyping, and implementation. Smart notifications and automated flows reduced friction for all parties involved.</p>
+          <div class="pacc-stats">
+            <div class="pacc-stat"><span class="pacc-stat-num">60<em>%</em></span><span class="pacc-stat-label">Validation time saved</span></div>
+            <div class="pacc-stat"><span class="pacc-stat-num">40<em>%</em></span><span class="pacc-stat-label">First-time compliance</span></div>
+          </div>
+          <a href="https://www.behance.net/brunojusta98" target="_blank" class="feat-link">View on Behance →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pacc-item" data-index="2">
+      <div class="pacc-header">
+        <span class="pacc-num">03</span>
+        <span class="pacc-name">Internal AI Agent <em>Sogrape</em></span>
+        <span class="pacc-tag">AI / Conversational Design</span>
+        <span class="pacc-metric">400+ queries/mo</span>
+        <span class="pacc-toggle">+</span>
+      </div>
+      <div class="pacc-body">
+        <div class="pacc-visual">
+          <div class="pacc-placeholder" style="background:linear-gradient(135deg,#111820,#192030)"><span>03</span></div>
+        </div>
+        <div class="pacc-info">
+          <div class="pacc-title">Designing the voice and face of <em>Sogrape's first AI agent.</em></div>
+          <p class="pacc-desc">Led the team in Copilot Studio, contributing specifically to the conversational interface design, personality, and implementation. The agent now automates dozens of internal processes.</p>
+          <div class="pacc-stats">
+            <div class="pacc-stat"><span class="pacc-stat-num">400<em>+</em></span><span class="pacc-stat-label">Monthly queries</span></div>
+            <div class="pacc-stat"><span class="pacc-stat-num">30<em>%</em></span><span class="pacc-stat-label">Less info-search time</span></div>
+          </div>
+          <a href="https://www.behance.net/brunojusta98" target="_blank" class="feat-link">View on Behance →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pacc-item" data-index="3">
+      <div class="pacc-header">
+        <span class="pacc-num">04</span>
+        <span class="pacc-name">E-commerce Redesign <em>Willbe Collective</em></span>
+        <span class="pacc-tag">UX/UI Design</span>
+        <span class="pacc-metric">+15% session duration</span>
+        <span class="pacc-toggle">+</span>
+      </div>
+      <div class="pacc-body">
+        <div class="pacc-visual">
+          <div class="pacc-placeholder" style="background:linear-gradient(135deg,#171217,#211820)"><span>04</span></div>
+        </div>
+        <div class="pacc-info">
+          <div class="pacc-title">Full redesign of an <em>online store,</em> from discovery to launch.</div>
+          <p class="pacc-desc">Led stakeholder meetings, user research, and the complete visual redesign. Improved navigability and accessibility resulted in measurable engagement gains and direct positive feedback from customers.</p>
+          <div class="pacc-stats">
+            <div class="pacc-stat"><span class="pacc-stat-num">15<em>%</em></span><span class="pacc-stat-label">Session duration increase</span></div>
+          </div>
+          <a href="https://www.behance.net/brunojusta98" target="_blank" class="feat-link">View on Behance →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pacc-item" data-index="4">
+      <div class="pacc-header">
+        <span class="pacc-num">05</span>
+        <span class="pacc-name">Sogrape Digital Ecosystem <em>UX / Platform</em></span>
+        <span class="pacc-tag">Product Design</span>
+        <span class="pacc-metric">Multi-platform</span>
+        <span class="pacc-toggle">+</span>
+      </div>
+      <div class="pacc-body">
+        <div class="pacc-visual">
+          <div class="pacc-placeholder" style="background:linear-gradient(135deg,#131a14,#1a2218)"><span>05</span></div>
+        </div>
+        <div class="pacc-info">
+          <div class="pacc-title">Designing a <em>cohesive digital ecosystem</em> across Sogrape's platforms.</div>
+          <p class="pacc-desc">Worked across internal and external digital products to create consistent, user-centered interfaces. Close collaboration with cross-functional teams ensured both usability and brand alignment.</p>
+          <div class="pacc-stats">
+            <div class="pacc-stat"><span class="pacc-stat-num">10<em>+</em></span><span class="pacc-stat-label">Interfaces designed</span></div>
+          </div>
+          <a href="https://www.behance.net/brunojusta98" target="_blank" class="feat-link">View on Behance →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pacc-item" data-index="5">
+      <div class="pacc-header">
+        <span class="pacc-num">06</span>
+        <span class="pacc-name">Client Digital Experiences <em>Willbe Collective</em></span>
+        <span class="pacc-tag">UX/UI Design</span>
+        <span class="pacc-metric">Multiple clients</span>
+        <span class="pacc-toggle">+</span>
+      </div>
+      <div class="pacc-body">
+        <div class="pacc-visual">
+          <div class="pacc-placeholder" style="background:linear-gradient(135deg,#1a1418,#221a1e)"><span>06</span></div>
+        </div>
+        <div class="pacc-info">
+          <div class="pacc-title">User-centered design for client <em>websites and applications.</em></div>
+          <p class="pacc-desc">Designed and delivered engaging digital experiences across multiple industries, collaborating closely with clients from brief to delivery. Handled implementation when needed to ensure a seamless handoff.</p>
+          <div class="pacc-stats">
+            <div class="pacc-stat"><span class="pacc-stat-num">8<em>+</em></span><span class="pacc-stat-label">Clients served</span></div>
+          </div>
+          <a href="https://www.behance.net/brunojusta98" target="_blank" class="feat-link">View on Behance →</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="experience">
+  <div class="exp-top">
+    <div class="exp-sidebar-label rv">Experience</div>
+    <div class="exp-big rv">Where I've been<br><em>building things.</em></div>
+  </div>
+  <div class="exp-list">
+    <div class="exp-item rv">
+      <span class="exp-period">Mar 2024 — Present</span>
+      <div>
+        <div class="exp-role">Digital Experience Specialist</div>
+        <div class="exp-co">Sogrape Vinhos S.A.</div>
+        <ul class="exp-bullets-dark">
+          <li>Designed an App Center consolidating 20+ internal apps, reducing tool-search time by <span class="exp-metric-pill">~30%</span></li>
+          <li>Led as PM the delivery of a compliance platform, cutting validation time by <span class="exp-metric-pill">60%</span> and raising compliance by <span class="exp-metric-pill">40%</span></li>
+          <li>Led the team behind an internal AI agent handling <span class="exp-metric-pill">400+ queries/mo</span>, saving 30% of search time</li>
+          <li>Full product lifecycle management using agile and cross-functional collaboration</li>
+        </ul>
+      </div>
+      <div class="exp-right"><span class="exp-type">Full-time</span></div>
+    </div>
+    <div class="exp-item rv">
+      <span class="exp-period">Jan 2023 — Mar 2024</span>
+      <div>
+        <div class="exp-role">UX / Product Designer</div>
+        <div class="exp-co">Sogrape Vinhos S.A.</div>
+        <ul class="exp-bullets-dark">
+          <li>Designed user-centered interfaces across internal and external Sogrape platforms</li>
+          <li>Collaborated with cross-functional teams to optimize interaction flows and implement UX best practices</li>
+        </ul>
+      </div>
+      <div class="exp-right"><span class="exp-type">Full-time</span></div>
+    </div>
+    <div class="exp-item rv">
+      <span class="exp-period">Jul 2021 — Dec 2022</span>
+      <div>
+        <div class="exp-role">UX/UI Designer</div>
+        <div class="exp-co">Willbe Collective</div>
+        <ul class="exp-bullets-dark">
+          <li>Led e-commerce redesign from discovery to launch, increasing session duration by <span class="exp-metric-pill">~15%</span></li>
+          <li>Designed and delivered digital experiences for client websites and applications</li>
+        </ul>
+      </div>
+      <div class="exp-right"><span class="exp-type">Full-time</span></div>
+    </div>
+    <div class="exp-item rv">
+      <span class="exp-period">Mar — Jun 2021</span>
+      <div>
+        <div class="exp-role">UI Designer & Front-end Developer</div>
+        <div class="exp-co">Willbe Collective</div>
+        <ul class="exp-bullets-dark">
+          <li>Designed and developed the front-end for a client project delivering a seamless user experience</li>
+        </ul>
+      </div>
+      <div class="exp-right"><span class="exp-type">Internship</span></div>
+    </div>
+    <div class="exp-item rv">
+      <span class="exp-period">Jun — Aug 2019</span>
+      <div>
+        <div class="exp-role">Digital Design</div>
+        <div class="exp-co">Impetus Texteis S.A.</div>
+        <ul class="exp-bullets-dark">
+          <li>Designed landing pages and corporate documents, improving visual consistency across materials</li>
+        </ul>
+      </div>
+      <div class="exp-right"><span class="exp-type">Internship</span></div>
+    </div>
+  </div>
+  <div class="edu-section rv">
+    <div class="edu-label">Education</div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <span class="edu-y">2024</span>
+        <div class="edu-deg">Product & UX Design Leadership</div>
+        <div class="edu-school">EDIT. - Disruptive Digital Education<br>Advanced UX, Product Strategy, PM</div>
+      </div>
+      <div class="edu-card">
+        <span class="edu-y">2021 to 2023</span>
+        <div class="edu-deg">Master's Degree in Digital Design</div>
+        <div class="edu-school">Polytechnic Institute of Cavado and Ave<br>UX/UI, Identity Design, Methodologies</div>
+      </div>
+      <div class="edu-card">
+        <span class="edu-y">2018 to 2021</span>
+        <div class="edu-deg">Bachelor's in Technologies & Information Systems for the Web</div>
+        <div class="edu-school">Polytechnic Institute of Porto<br>OOP, Web Development, Web Design</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="skills-inner">
+    <div class="skills-sidebar-label rv">Skills</div>
+    <div class="skills-body">
+      <div class="skills-group rv">
+        <div class="skills-group-name">Design & Product</div>
+        <div class="skills-tags">
+          <span class="stag hi">Product Design</span><span class="stag hi">UX/UI Design</span>
+          <span class="stag hi">Project Management</span><span class="stag hi">Stakeholder Management</span>
+          <span class="stag">User Research</span><span class="stag">Usability Testing</span>
+          <span class="stag">Design Thinking</span><span class="stag">Interaction Design</span>
+          <span class="stag">Prototyping</span><span class="stag">User-Centred Design</span>
+          <span class="stag">Agile Methodologies</span>
+        </div>
+      </div>
+      <div class="skills-group rv d1">
+        <div class="skills-group-name">Tools & Platforms</div>
+        <div class="skills-tags">
+          <span class="stag hi">Figma</span><span class="stag hi">Copilot Studio</span>
+          <span class="stag">Miro</span><span class="stag">OutSystems</span>
+          <span class="stag">WordPress</span><span class="stag">Adobe Photoshop</span>
+          <span class="stag">Adobe Illustrator</span><span class="stag">HTML5</span>
+          <span class="stag">CSS3</span><span class="stag">JavaScript</span>
+        </div>
+      </div>
+      <div class="skills-group rv d2">
+        <div class="skills-group-name">Languages</div>
+        <div class="skills-tags">
+          <span class="stag hi">Portuguese — Native</span>
+          <span class="stag hi">English — C2 Proficient</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-bg-text">Hello.</div>
+  <div class="contact-inner">
+    <div class="contact-left">
+      <div class="contact-intro rv">Contact</div>
+      <div class="contact-big rv">Let's build<br>something <em>great</em><br>together.</div>
+      <a href="#" class="contact-email-link rv" id="contact-email">brunomajusta@gmail.com</a>
+      <span class="contact-phone rv">+351 936 579 491</span>
+    </div>
+    <div class="rv d2">
+      <div class="contact-links">
+        <a href="https://www.linkedin.com/in/bruno-justa98/" target="_blank" class="clink">
+          <span class="clink-name">LinkedIn</span>
+          <span class="clink-handle">bruno-justa98 →</span>
+        </a>
+        <a href="https://www.behance.net/brunojusta98" target="_blank" class="clink">
+          <span class="clink-name">Behance</span>
+          <span class="clink-handle">brunojusta98 →</span>
+        </a>
+        <a href="BrunoJusta_CV_2025.pdf" download class="clink">
+          <span class="clink-name">Resume</span>
+          <span class="clink-handle">Download PDF →</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Bruno Justa — Digital Experience & Product Design</p>
+  <p>Porto, Portugal — 2026</p>
+</footer>
+
+<script>
+const dot=document.getElementById('cur-dot'),ring=document.getElementById('cur-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+(function anim(){
+  dot.style.left=mx+'px';dot.style.top=my+'px';
+  rx+=(mx-rx)*0.1;ry+=(my-ry)*0.1;
+  ring.style.left=rx+'px';ring.style.top=ry+'px';
+  requestAnimationFrame(anim);
+})();
+
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>60));
+
+const obs=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('on')),{threshold:0.1});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+
+// STAT BARS
+const barObs=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){
+    e.target.querySelectorAll('.stat-bar').forEach(b=>b.classList.add('animate'));
+    barObs.unobserve(e.target);
+  }
+}),{threshold:0.4});
+document.querySelectorAll('.stat-row').forEach(el=>barObs.observe(el));
+
+// COUNTERS
+function runCounter(el,target){
+  const start=performance.now(),dur=1800;
+  (function u(now){
+    const p=Math.min((now-start)/dur,1),ease=1-Math.pow(1-p,3);
+    el.childNodes[0].textContent=Math.round(ease*target);
+    p<1&&requestAnimationFrame(u);
+  })(start);
+}
+const cobs=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){runCounter(e.target,+e.target.dataset.target);cobs.unobserve(e.target);}
+}),{threshold:0.5});
+document.querySelectorAll('[data-target]').forEach(el=>cobs.observe(el));
+
+// EMAIL (built via JS to avoid spam scrapers)
+(function(){
+  const u='brunomajusta',d='gmail.com';
+  const el=document.getElementById('contact-email');
+  if(el){el.href='mailto:'+u+'@'+d;el.textContent=u+'@'+d;}
+})();
+document.querySelectorAll('.pacc-header').forEach(header=>{
+  header.addEventListener('click',()=>{
+    const item=header.parentElement;
+    const isActive=item.classList.contains('active');
+    document.querySelectorAll('.pacc-item').forEach(i=>i.classList.remove('active'));
+    if(!isActive) item.classList.add('active');
+  });
+});
+</script>
